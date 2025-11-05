@@ -1,3 +1,52 @@
 [build-system]
-requires = ["setuptools>=41.0", "wheel"]
+requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccimport"
+dynamic = ["version"]
+description = "a tiny package for fast python c++ binding build."
+readme = "README.md"
+requires-python = ">=3.6"
+license = {text = "MIT"}
+authors = [
+    {name = "Yan Yan", email = "yanyan.sub@outlook.com"}
+]
+keywords = ["pybind11", "c++", "bindings", "compilation", "ninja"]
+classifiers = [
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "pybind11",
+    "ninja",
+    "requests",
+    "importlib-metadata>=2.0; python_version < '3.8'",
+    "dataclasses; python_version == '3.6'",
+]
+
+[project.urls]
+Homepage = "https://github.com/FindDefinition/ccimport"
+Repository = "https://github.com/FindDefinition/ccimport"
+Issues = "https://github.com/FindDefinition/ccimport/issues"
+
+[tool.setuptools]
+packages = ["ccimport", "ccimport.buildtools", "ccimport.ccpkg"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {file = "version.txt"}

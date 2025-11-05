@@ -29,7 +29,7 @@ def test_source_iter():
         pair = siter.next_curly()
         assert pair is not None
 
-    return siter.identifiers
+    assert siter.identifiers
 
 
 def test_source_iter2():

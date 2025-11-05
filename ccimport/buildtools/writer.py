@@ -5,7 +5,7 @@ import platform
 import subprocess
 from collections import OrderedDict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Type, Union
+from typing import Any, Dict, List, Optional, Union
 
 from ninja.ninja_syntax import Writer
 from ccimport import compat
@@ -21,7 +21,11 @@ LOCALE_TO_MSVC_DEP_PREFIX = {
 
 DEFAULT_MSVC_DEP_PREFIX = LOCALE_TO_MSVC_DEP_PREFIX["en"]
 
-_LOC = locale.getdefaultlocale()[0]
+try:
+    _LOC = locale.getlocale()[0]
+except Exception:
+    _LOC = None
+
 if _LOC is not None:
     if _LOC in LOCALE_TO_MSVC_DEP_PREFIX:
         DEFAULT_MSVC_DEP_PREFIX = LOCALE_TO_MSVC_DEP_PREFIX[_LOC]
