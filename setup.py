@@ -25,8 +25,8 @@ REQUIRED = [
     "pybind11",
     "ninja_syntax",
     "requests",
-    "importlib-metadata>=2.0; python_version < \"3.8\"",
-    "dataclasses; python_version == \"3.6\"",
+    "importlib-metadata>=2.0",
+    "dataclasses",
 ]
 
 # What packages are optional?
